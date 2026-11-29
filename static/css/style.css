@@ -39,7 +39,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
 }
 
@@ -176,11 +176,10 @@ p:last-child {
 .site-header {
   position: sticky;
   top: 0;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--white);
   border-bottom: 1px solid var(--border);
-  z-index: 100;
+  z-index: 1000;
+  width: 100%;
 }
 
 .navbar {
@@ -594,12 +593,32 @@ p:last-child {
    Responsive & Mobile Optimization
    ========================================================================== */
 @media (max-width: 768px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+  }
+
   .navbar {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 0.85rem 1rem;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.5rem !important;
+    padding: 0.65rem 0.75rem 0.6rem !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  .brand {
+    font-size: 1.1rem !important;
+    text-align: center !important;
+    margin: 0 !important;
   }
 
   .nav-toggle {
@@ -607,35 +626,43 @@ p:last-child {
   }
 
   .nav-links {
-    display: flex;
-    position: static;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.35rem 0.6rem;
-    padding: 0;
-    width: auto;
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: static !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 0.25rem !important;
+    padding: 0 !important;
+    width: auto !important;
+    margin: 0 !important;
   }
 
   .nav-links a {
-    width: auto;
-    padding: 0.35rem 0.65rem;
-    font-size: 0.88rem;
-    font-weight: 500;
-    border: none;
-    border-radius: var(--radius-sm);
-    color: var(--slate);
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: auto !important;
+    padding: 0.35rem 0.55rem !important;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    border: none !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--slate) !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
     transition: background-color 0.15s ease, color 0.15s ease;
   }
 
   .nav-links a.active {
-    background: var(--indigo-tint);
-    color: var(--indigo-deep);
-    font-weight: 600;
+    background: var(--indigo-tint) !important;
+    color: var(--indigo-deep) !important;
+    font-weight: 600 !important;
   }
 
   .content-container {
@@ -661,26 +688,43 @@ p:last-child {
   }
 
   .about-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 1.25rem;
-    margin-bottom: 2rem;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 1.25rem !important;
+    margin-bottom: 2rem !important;
   }
 
   .profile-photo {
-    width: 170px;
-    height: 170px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin: 0 auto;
-    border: 3px solid var(--border);
-    box-shadow: 0 8px 24px rgba(11, 10, 23, 0.08);
+    width: 180px !important;
+    height: 180px !important;
+    max-width: 65vw !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    display: block !important;
+    margin: 0 auto !important;
+    border: 3px solid var(--border) !important;
+    box-shadow: 0 8px 24px rgba(11, 10, 23, 0.08) !important;
   }
 
   .about-title-group {
-    text-align: center;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .about-title-group h1 {
+    font-size: clamp(1.85rem, 6.5vw, 2.25rem) !important;
+    margin: 0.2rem 0 0 0 !important;
+    text-align: center !important;
+  }
+
+  .about-title-group .eyebrow {
+    font-size: 0.9rem !important;
+    margin: 0 !important;
+    text-align: center !important;
   }
 
   .lead {
